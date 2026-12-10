@@ -1,0 +1,19 @@
+# QuorumBus — Open Agentic Governance & Adversarial Review Bus
+
+> Browser-native Open Agentic Website (MVP Profile 0.3) separating task dispatch from independent adversarial first-review, with 5 deterministic gates, Web Crypto SHA-256 hash-chained receipts, and a cross-origin read-only Action Bridge.
+
+## Live Endpoints
+- Homepage & Zero-Key Workbench: https://marsone507-jpg.github.io/quorumbus/
+- Agent Manifest: https://marsone507-jpg.github.io/quorumbus/agent-manifest.json
+- Agent Network Definition (2-Agent Neuro SAN JSON): https://marsone507-jpg.github.io/quorumbus/quorum_bus.network.json
+- Published Peer Network URL: https://marsone507-jpg.github.io/quorumbus/quorum_bus
+- Peer Link Map: https://marsone507-jpg.github.io/quorumbus/links.json
+- Discovery Metadata: https://marsone507-jpg.github.io/quorumbus/.well-known/nsdeploy.json
+- Agent Discovery Metadata: https://marsone507-jpg.github.io/quorumbus/.well-known/nsdeploy-agent.json
+- Action Bridge (Read-Only, callerOrigins: ["*"]): https://marsone507-jpg.github.io/quorumbus/bridge/action-bridge.html
+- Source Repository (MIT): https://github.com/marsone507-jpg/quorumbus
+- Reusable MIT Package (quorum-gate): https://github.com/marsone507-jpg/quorumbus/tree/main/packages/quorum-gate
+
+## Callable Read-Only Bridge Actions
+- `get_bus_state`: Returns QuorumBus public governance rules (QG-01..QG-05), sample dossiers, and supported read-only capabilities.
+- `run_adversarial_audit`: Runs the deterministic 5-rule QuorumGate audit (acceptance criteria, source evidence anti-hallucination, failure paths, human redline escalation, sly_data credential egress) on a dossier ID or ad-hoc payload.
