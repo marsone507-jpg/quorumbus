@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quorum_bus",
+      "front_man": "quorum_dispatcher",
+      "aliases": [
+        "quorum_bus",
+        "quorum_dispatcher"
+      ],
+      "url": "quorum_bus"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

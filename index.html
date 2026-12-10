@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
+  <title>QuorumBus — Open Agentic Governance &amp; Adversarial Review Bus</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">QB</span>
+        <div>
+          <h1>QuorumBus</h1>
+          <p class="brand-sub">Open Agentic Governance &amp; Adversarial Review Bus · MVP Profile 0.3</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-ok">Zero-Key Workbench Active</span>
+        <span class="pill">State <strong id="bus-version">v1</strong></span>
+        <a class="pill pill-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a class="pill pill-link" href="./quorum_bus.network.json" target="_blank" rel="noopener">quorum_bus.network.json</a>
+        <a class="pill pill-link" href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">OPEN AGENTIC WEB CHALLENGE · MVP PROFILE 0.3</span>
+        <h2>Stop cascading hallucinations before cross-site agents act.</h2>
+        <p class="lead">
+          QuorumBus separates task dispatch from independent adversarial first-review right in your browser.
+          Every handoff dossier is audited deterministically against five gates—acceptance criteria, verifiable source evidence,
+          failure-path coverage, human redline escalation, and <code>sly_data</code> credential egress—with zero API key required,
+          or orchestrated live through our 2-agent Neuro SAN network on your own LLM key.
+        </p>
+      </div>
+      <div class="hero-pillars">
+        <div class="pillar">
+          <strong>5 Deterministic Gates</strong>
+          <span>Uncited facts fail closed as hallucination risks.</span>
+        </div>
+        <div class="pillar">
+          <strong>User-Owned Writes</strong>
+          <span>Irreversible sign-offs require human confirmation &amp; version lock.</span>
+        </div>
+        <div class="pillar">
+          <strong>SHA-256 Hash Chain</strong>
+          <span>Web Crypto receipts link &amp; verify every approved handoff.</span>
+        </div>
+        <div class="pillar">
+          <strong>Callable by Peers</strong>
+          <span>Read-only bridge shares <code>run_adversarial_audit</code> across origins.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pipeline-wrap" aria-label="2-Agent Closed-Loop Governance Pipeline">
+      <div id="pipeline-strip" class="pipeline-strip"></div>
+    </section>
+
+    <div id="workbench-flash" class="flash" role="status" aria-live="polite">
+      Select any handoff dossier below to inspect its 5-rule adversarial audit—try QB-002 (hallucination + key leak blocked) vs. QB-001 (ready for human sign-off).
+    </div>
+
+    <section class="workbench" aria-label="Zero-Key Adversarial Review Workbench">
+      <aside class="panel sidebar">
+        <div class="panel-head">
+          <h2>Handoff Queue</h2>
+          <span class="muted">Click to inspect</span>
+        </div>
+        <div id="dossier-list" class="dossier-list"></div>
+
+        <details class="stage-drawer">
+          <summary>+ Stage custom dossier (local draft)</summary>
+          <form id="stage-form" class="stack-form">
+            <label>Title
+              <input id="stage-title" type="text" required minlength="3" maxlength="120" placeholder="e.g., Verify partner pricing catalog">
+            </label>
+            <label>Proposer role
+              <input id="stage-proposer" type="text" maxlength="80" placeholder="e.g., Research Agent">
+            </label>
+            <label>Acceptance criteria (one per line)
+              <textarea id="stage-criteria" rows="2" placeholder="Verify CORS header&#10;Confirm SHA-256 digest"></textarea>
+            </label>
+            <label>Claim statement
+              <input id="stage-claim" type="text" placeholder="Factual assertion to verify">
+            </label>
+            <label>Claim source (https:// or artifact:)
+              <input id="stage-source" type="text" placeholder="https://example.org/spec">
+            </label>
+            <label>Failure paths (one per line, ≥2 categories)
+              <textarea id="stage-failures" rows="2" placeholder="Empty input fails closed&#10;Timeout reported as unknown outcome"></textarea>
+            </label>
+            <label>Proposed actions (one per line)
+              <textarea id="stage-actions" rows="2" placeholder="Read public manifest only"></textarea>
+            </label>
+            <label>Outbound peer request text
+              <input id="stage-peer" type="text" maxlength="280" placeholder="Short request (<140 chars, no PII/keys)">
+            </label>
+            <button type="submit" class="btn btn-secondary">Stage &amp; Run Audit</button>
+          </form>
+        </details>
+      </aside>
+
+      <div class="panel main-pane">
+        <div id="dossier-detail"></div>
+
+        <div class="action-bar">
+          <button id="btn-run-audit" type="button" class="btn btn-secondary">Re-run Deterministic Audit</button>
+        </div>
+
+        <form id="signoff-form" class="signoff-box">
+          <h3>Human Commander Sign-Off Gate (Irreversible)</h3>
+          <p class="muted">
+            Rejected dossiers are blocked automatically. Passing or redline-escalated dossiers open a browser confirmation dialog
+            bound to the current state version before sealing a Web Crypto SHA-256 receipt.
+          </p>
+          <div class="signoff-fields">
+            <label>Commander Name
+              <input id="commander-name" type="text" required maxlength="80" placeholder="e.g., Alex Chen (Commander)">
+            </label>
+            <label>Approval Note (optional)
+              <input id="signoff-note" type="text" maxlength="200" placeholder="Reviewed evidence &amp; failure paths">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Review &amp; Seal SHA-256 Receipt</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel ledger-panel" aria-labelledby="ledger-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="ledger-heading">Tamper-Evident Sign-Off Ledger (Web Crypto SHA-256)</h2>
+          <span class="muted">Powered by reusable zero-dependency module <code>./js/quorum-gate.js</code> (MIT)</span>
+        </div>
+        <div class="ledger-actions">
+          <span id="chain-status" class="pill">0 receipts</span>
+          <button id="btn-verify-chain" type="button" class="btn btn-secondary">Verify Hash Chain</button>
+          <button id="btn-export-json" type="button" class="btn btn-secondary">Export JSON</button>
+          <button id="btn-export-md" type="button" class="btn btn-secondary">Export Markdown</button>
+        </div>
+      </div>
+      <div id="receipt-list" class="receipt-list"></div>
+    </section>
+
+    <section class="panel bridge-panel" aria-labelledby="bridge-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="bridge-heading">Cross-Origin Read-Only Action Bridge &amp; Privacy Boundary</h2>
+          <span class="muted">Any peer Open Agentic Website can invoke QuorumBus's deterministic auditor without accessing visitor state or keys.</span>
+        </div>
+        <button id="btn-bridge-dryrun" type="button" class="btn btn-secondary">Run Peer Bridge Dry-Run</button>
+      </div>
+      <div class="bridge-grid">
+        <div class="bridge-meta">
+          <ul>
+            <li><strong>Shared Bridge Reads (<code>callerOrigins: ["*"]</code>)</strong>: <code>get_bus_state</code>, <code>run_adversarial_audit</code></li>
+            <li><strong>Blocked from Cross-Origin Bridge</strong>: <code>stage_dossier</code> (write), <code>seal_signoff_receipt</code> (irreversible)</li>
+            <li><strong><code>sly_data</code> Policy</strong>: Deny-by-default across origins; visitor receipts and BYOK keys never cross the bridge</li>
+            <li><strong>Peer Policy</strong>: <code>closed</code> (consent card required before any third-party contact)</li>
+          </ul>
+        </div>
+        <pre id="bridge-dryrun-output" class="bridge-output" data-state="idle"></pre>
+      </div>
+    </section>
+
+    <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
+      <div class="panel-head">
+        <h2 id="assistant-heading">Ask QuorumBus (2-Agent Browser Runtime · Pluggable BYOK)</h2>
+        <span class="pill">quorum_dispatcher → adversarial_reviewer</span>
+      </div>
+      <p>
+        Converse with the 2-agent Neuro SAN network running locally in your browser. It reads this page's live state,
+        delegates adversarial checks to <code>adversarial_reviewer</code>, and triggers the browser confirmation dialog before sealing any receipt.
+      </p>
+      <p class="assistant-note">
+        Your chat messages and the dossier data the assistant reads go only to the LLM provider you configure below.
+        Your API key stays in your browser and is never sent to peer sites or written into receipts.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the browser runtime… If this message stays, the assistant could not load. You can still use the Zero-Key workbench above.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      QuorumBus · Built for the <a href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Cognizant Open Agentic Web Challenge</a> ·
+      Conforms to <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">MVP Profile 0.3</a> ·
+      Browser runtime derived from <a href="https://github.com/cognizant-ai-labs/agentic-web" target="_blank" rel="noopener">cognizant-ai-labs/agentic-web</a> (Apache 2.0).
+    </p>
+  </footer>
+</body>
+</html>

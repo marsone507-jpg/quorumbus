@@ -1,0 +1,27 @@
+{
+  "name": "quorum-gate",
+  "version": "0.2.0",
+  "description": "Zero-dependency 5-rule adversarial review gate and Web Crypto SHA-256 hash-chained receipt verifier for Open Agentic Websites (MVP Profile 0.3).",
+  "type": "module",
+  "main": "./src/quorum-gate.js",
+  "exports": {
+    ".": "./src/quorum-gate.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "ai-agents",
+    "adversarial-review",
+    "hallucination-guard",
+    "web-crypto",
+    "sha256",
+    "sly-data"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "example": "node examples/basic-audit.mjs"
+  }
+}

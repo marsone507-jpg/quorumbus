@@ -1,0 +1,80 @@
+{
+  "brand": "QuorumBus Governance Assistant",
+  "networks": [
+    {
+      "name": "quorum_bus",
+      "front_man": "quorum_dispatcher",
+      "hocon": "./quorum_bus.network.json",
+      "description": "Run deterministic adversarial first-review on multi-agent handoff dossiers, flag uncited hallucinations and redline actions, and seal human-confirmed SHA-256 governance receipts.",
+      "tags": [
+        "agentified-website",
+        "governance",
+        "trust-and-safety"
+      ],
+      "sample_queries": [
+        "Inspect all staged dossiers and tell me which one has hallucination or redline blockers.",
+        "Ask the adversarial reviewer to audit dossier QB-002 and list every rule it fails.",
+        "Seal a SHA-256 sign-off receipt for dossier QB-001 under commander name Alex Chen.",
+        "Can you charge my credit card or publish directly to GitHub for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local 2-agent governance network and page-local actions only; exposes read-only adversarial audit via action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quorum_bus",
+    "front_man": "quorum_dispatcher",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c81"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quorum_bus",
+        "front_man": "quorum_dispatcher",
+        "aliases": [
+          "quorum_bus",
+          "quorum_dispatcher"
+        ],
+        "url": "quorum_bus"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bus_state",
+      "run_adversarial_audit",
+      "stage_dossier",
+      "seal_signoff_receipt"
+    ]
+  }
+}
