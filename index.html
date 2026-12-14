@@ -13,25 +13,34 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">QB</span>
-        <div>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="34" height="34" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="4.5" y="4.5" width="27" height="27" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+            <path d="M10 13.5H26M10 18H22M10 22.5H18" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="24.5" cy="22.5" r="2.75" fill="#C43A27"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
           <h1>QuorumBus</h1>
           <p class="brand-sub">Open Agentic Governance &amp; Adversarial Review Bus · MVP Profile 0.3</p>
         </div>
       </div>
       <div class="topbar-meta">
-        <span class="pill pill-ok">Zero-Key Workbench Active</span>
-        <span class="pill">State <strong id="bus-version">v1</strong></span>
-        <a class="pill pill-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
-        <a class="pill pill-link" href="./quorum_bus.network.json" target="_blank" rel="noopener">quorum_bus.network.json</a>
-        <a class="pill pill-link" href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge</a>
+        <span class="pill pill-ok"><span class="live-dot" aria-hidden="true"></span>Zero-Key Workbench Active</span>
+        <span class="pill pill-state">State <strong id="bus-version">v1</strong></span>
+        <nav class="artifact-links" aria-label="Published agentic protocol artifacts">
+          <a class="pill pill-link" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a class="pill pill-link" href="./quorum_bus.network.json" target="_blank" rel="noopener">quorum_bus.network.json</a>
+          <a class="pill pill-link" href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge</a>
+        </nav>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
+  <main class="container page-main">
+    <section class="hero" aria-label="QuorumBus Overview">
+      <div class="hero-copy">
         <span class="eyebrow">OPEN AGENTIC WEB CHALLENGE · MVP PROFILE 0.3</span>
         <h2>Stop cascading hallucinations before cross-site agents act.</h2>
         <p class="lead">
@@ -41,20 +50,20 @@
           or orchestrated live through our 2-agent Neuro SAN network on your own LLM key.
         </p>
       </div>
-      <div class="hero-pillars">
-        <div class="pillar">
+      <div class="hero-pillars" aria-label="Core protocol guarantees">
+        <div class="pillar" data-index="01">
           <strong>5 Deterministic Gates</strong>
           <span>Uncited facts fail closed as hallucination risks.</span>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-index="02">
           <strong>User-Owned Writes</strong>
           <span>Irreversible sign-offs require human confirmation &amp; version lock.</span>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-index="03">
           <strong>SHA-256 Hash Chain</strong>
           <span>Web Crypto receipts link &amp; verify every approved handoff.</span>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-index="04">
           <strong>Callable by Peers</strong>
           <span>Read-only bridge shares <code>run_adversarial_audit</code> across origins.</span>
         </div>
@@ -62,11 +71,22 @@
     </section>
 
     <section class="pipeline-wrap" aria-label="2-Agent Closed-Loop Governance Pipeline">
+      <div class="section-rail">
+        <span class="section-index">01 // CLOSED-LOOP BUS</span>
+        <span class="section-rule" aria-hidden="true"></span>
+        <span class="section-tag">LIVE STATE TELEMETRY</span>
+      </div>
       <div id="pipeline-strip" class="pipeline-strip"></div>
     </section>
 
     <div id="workbench-flash" class="flash" role="status" aria-live="polite">
       Select any handoff dossier below to inspect its 5-rule adversarial audit—try QB-002 (hallucination + key leak blocked) vs. QB-001 (ready for human sign-off).
+    </div>
+
+    <div class="section-rail">
+      <span class="section-index">02 // ADVERSARIAL WORKBENCH</span>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-tag">ZERO-KEY DETERMINISTIC AUDIT</span>
     </div>
 
     <section class="workbench" aria-label="Zero-Key Adversarial Review Workbench">
@@ -135,6 +155,12 @@
       </div>
     </section>
 
+    <div class="section-rail section-rail-spaced">
+      <span class="section-index">03 // CRYPTOGRAPHIC LEDGER</span>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-tag">WEB CRYPTO SHA-256 CHAIN</span>
+    </div>
+
     <section class="panel ledger-panel" aria-labelledby="ledger-heading">
       <div class="panel-head">
         <div>
@@ -150,6 +176,12 @@
       </div>
       <div id="receipt-list" class="receipt-list"></div>
     </section>
+
+    <div class="section-rail section-rail-spaced">
+      <span class="section-index">04 // CROSS-ORIGIN AIRLOCK</span>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-tag">ISOLATED READ-ONLY BRIDGE</span>
+    </div>
 
     <section class="panel bridge-panel" aria-labelledby="bridge-heading">
       <div class="panel-head">
@@ -168,16 +200,28 @@
             <li><strong>Peer Policy</strong>: <code>closed</code> (consent card required before any third-party contact)</li>
           </ul>
         </div>
-        <pre id="bridge-dryrun-output" class="bridge-output" data-state="idle"></pre>
+        <div class="bridge-console">
+          <div class="console-bar" aria-hidden="true">
+            <span class="console-dots"><i></i><i></i><i></i></span>
+            <span>BRIDGE SANDBOX · sly_data: DENIED</span>
+          </div>
+          <pre id="bridge-dryrun-output" class="bridge-output" data-state="idle"></pre>
+        </div>
       </div>
     </section>
+
+    <div class="section-rail section-rail-spaced">
+      <span class="section-index">05 // 2-AGENT NEURO SAN RUNTIME</span>
+      <span class="section-rule" aria-hidden="true"></span>
+      <span class="section-tag">PLUGGABLE BROWSER BYOK</span>
+    </div>
 
     <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
       <div class="panel-head">
         <h2 id="assistant-heading">Ask QuorumBus (2-Agent Browser Runtime · Pluggable BYOK)</h2>
-        <span class="pill">quorum_dispatcher → adversarial_reviewer</span>
+        <span class="pill pill-route">quorum_dispatcher → adversarial_reviewer</span>
       </div>
-      <p>
+      <p class="assistant-intro">
         Converse with the 2-agent Neuro SAN network running locally in your browser. It reads this page's live state,
         delegates adversarial checks to <code>adversarial_reviewer</code>, and triggers the browser confirmation dialog before sealing any receipt.
       </p>

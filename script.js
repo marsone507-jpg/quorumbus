@@ -101,6 +101,8 @@ class QuorumBusPage {
   selectDossier(dossierId) {
     const res = this.engine.selectDossier(dossierId);
     this.render();
+    this.triggerPulse("#pipeline-strip");
+    this.triggerPulse("#dossier-detail");
     return res;
   }
 
@@ -110,12 +112,16 @@ class QuorumBusPage {
       this.engine.selectedDossierId = res.dossierId;
     }
     this.render();
+    this.triggerPulse("#pipeline-strip");
+    this.triggerPulse("#dossier-detail");
     return res;
   }
 
   stageDossier(args) {
     const res = this.engine.stageDossier(args);
     this.render();
+    this.triggerPulse("#pipeline-strip");
+    this.triggerPulse("#dossier-detail");
     return res;
   }
 
@@ -127,6 +133,7 @@ class QuorumBusPage {
     const res = await this.engine.sealSignoffReceipt(args);
     this.lastChainCheck = null;
     this.render();
+    this.triggerPulse("#pipeline-strip");
     return res;
   }
 
@@ -139,7 +146,21 @@ class QuorumBusPage {
   runBridgeDryRun(payload = SAMPLE_PEER_PAYLOAD) {
     this.lastBridgeDryRun = this.engine.runBridgeDryRun(payload);
     this.render();
+    this.triggerPulse(".bridge-console");
     return this.lastBridgeDryRun;
+  }
+
+  triggerPulse(selector) {
+    if (typeof document === "undefined") {
+      return;
+    }
+    const el = document.querySelector(selector);
+    if (!el) {
+      return;
+    }
+    el.classList.remove("is-pulsing");
+    void el.offsetWidth;
+    el.classList.add("is-pulsing");
   }
 
   mount() {
@@ -450,6 +471,7 @@ class QuorumBusPage {
       const stmt = document.createElement("span");
       stmt.textContent = c.statement + " ";
       const src = document.createElement("code");
+      src.className = c.source ? "source-tag source-verified" : "source-tag source-missing";
       src.textContent = c.source ? `[Source: ${c.source}]` : "[Source: MISSING — flagged as hallucination risk]";
       li.append(stmt, src);
       ul.append(li);
